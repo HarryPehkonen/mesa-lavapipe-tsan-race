@@ -1,0 +1,67 @@
+==================
+WARNING: ThreadSanitizer: data race (pid=2617024)
+  Write of size 1 at 0x722000030010 by thread T1 (mutexes: write M0):
+    #0 pthread_mutex_destroy ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1332 (libtsan.so.2+0x52bcc) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x2cc737) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Previous atomic read of size 1 at 0x722000030010 by thread T2:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1341 (libtsan.so.2+0x558ce) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x1817ec) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Location is heap block of size 120 at 0x722000030000 allocated by thread T1:
+    #0 calloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:685 (libtsan.so.2+0x5179e) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x2cc6ca) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Mutex M0 (0x726c00000bd0) created at:
+    #0 pthread_mutex_init ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1315 (libtsan.so.2+0x5545f) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x1817d1) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+  Thread T1 (tid=2617026, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x181863) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+  Thread T2 'llvmpipe-0' (tid=2617027, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x181863) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: ThreadSanitizer: data race (/lib/x86_64-linux-gnu/libvulkan_lvp.so+0x2cc737) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817) 
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=2617024)
+  Write of size 8 at 0x722000030038 by thread T1 (mutexes: write M0):
+    #0 pthread_cond_destroy ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1303 (libtsan.so.2+0x55f29) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x2cc740) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Previous read of size 8 at 0x722000030038 by thread T5 (mutexes: write M1):
+    #0 pthread_cond_broadcast ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1296 (libtsan.so.2+0x557b6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x18167c) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Location is heap block of size 120 at 0x722000030000 allocated by thread T1:
+    #0 calloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:685 (libtsan.so.2+0x5179e) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x2cc6ca) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Mutex M0 (0x726c00000bd0) created at:
+    #0 pthread_mutex_init ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1315 (libtsan.so.2+0x5545f) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x1817d1) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+  Mutex M1 (0x722000030010) created at:
+    #0 pthread_mutex_init ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1315 (libtsan.so.2+0x5545f) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x1817d1) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+
+  Thread T1 (tid=2617026, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x181863) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+  Thread T5 'llvmpipe-3' (tid=2617030, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x568a6) (BuildId: 99ef88596cb10a8ccf307fe1a9070f66a44b1624)
+    #1 <null> <null> (libvulkan_lvp.so+0x181863) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817)
+    #2 __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58 (libc.so.6+0x29ca7) (BuildId: 93f70d1a8ae34f8e63c223f1500327fbd717f871)
+
+SUMMARY: ThreadSanitizer: data race (/lib/x86_64-linux-gnu/libvulkan_lvp.so+0x2cc740) (BuildId: e8ba1c1a08c4221c707eef11903f2e31d9403817) 
+==================
+ThreadSanitizer: reported 2 warnings
